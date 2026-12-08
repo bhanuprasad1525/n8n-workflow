@@ -1,0 +1,98 @@
+{
+  "name": "Chat Based bot",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8d9554c2-7986-483d-9f4a-9ed7b1cc0fd2",
+      "name": "When chat message received",
+      "webhookId": "b3ce9c45-57b2-493d-b9ef-dada2fd800fb"
+    },
+    {
+      "parameters": {
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Imagine you are 5 years of experiance and give userfrinedly and understandable and give single line out put."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        224,
+        0
+      ],
+      "id": "11cbdd0e-ca3e-43ee-90c0-9d6fbbe91811",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        208
+      ],
+      "id": "de4b549b-b207-4ca1-b8da-9818ca5c7d53",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0481f2c9-c556-492e-a1da-08041dc02884",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4b6515dcc64a45beb4df4b380bca9818d5821e5b0c540af0dc5f890e70086379"
+  },
+  "nodeGroups": [],
+  "id": "zwZqgMKCgayTnjN2",
+  "tags": []
+}
